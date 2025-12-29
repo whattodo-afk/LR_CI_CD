@@ -1,4 +1,4 @@
-name: PR Check - Ruff and Tests
+name: Проверка PR (Ruff и Unit)
 on:
   pull_request:
     branches:
@@ -8,11 +8,11 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout код
         uses: actions/checkout@v3
-      - name: Set up Python 3.12
+      - name: Установка Python 3.12
         uses: actions/setup-python@v4
-      - name: Install dependencies
+      - name: Установка зависимостей
         run: pip install -r requirements.txt
       - name: Run Ruff linter
         run: ruff check --config=ruff.toml ./src/
